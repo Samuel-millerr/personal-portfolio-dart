@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:personal_portfolio/constants/app_colors.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:personal_portfolio/widgets/avatar.dart';
+import 'package:personal_portfolio/widgets/custom_chip.dart';
+import 'package:personal_portfolio/widgets/experience_card.dart';
 import 'package:personal_portfolio/widgets/small_info_widget.dart';
 
 class HomePage extends StatelessWidget {
@@ -11,12 +13,12 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: AppColors.bg,
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: EdgeInsetsGeometry.symmetric(vertical: 25, horizontal: 40),
-            child: Column(
+      body: Padding(
+        padding: EdgeInsetsGeometry.symmetric(vertical: 25, horizontal: 30),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Avatar(
@@ -43,9 +45,9 @@ class HomePage extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                 ),
-                SizedBox(height: 20),
+                SizedBox(height: 15),
                 Text(
-                  "Desenvolvedor focado em criar aplicações modernas e bem estruturadas, com experiência em projetos utilizando Flutter, Spring e FastAPI. Busco constantemente evoluir minhas habilidades e construir soluções eficientes, escaláveis e com ótima experiência de usuário.",
+                  "Desenvolvedor focado em criar aplicações modernas e bem estruturadas, com experiência em projetos utilizando Flutter, Spring e FastAPI. Busco constantemente evoluir minhas habilidades e construir soluções eficientes, escaláveis.",
                   style: GoogleFonts.syne(
                     fontSize: 15,
                     color: AppColors.muted,
@@ -54,17 +56,76 @@ class HomePage extends StatelessWidget {
                 ),
               ],
             ),
-          ),
-          Row(
-            children: [
-              SmallInfoWidget(number: "3", text: "Projetos"),
-              SmallInfoWidget(number: "3", text: "Projetos"),
-              SmallInfoWidget(number: "3", text: "Projetos"),
-            ],
-          ),
-          Column(),
-          Column(),
-        ],
+            SizedBox(height: 25),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                SmallInfoWidget(number: "3", text: "Projects"),
+                SmallInfoWidget(number: "3", text: "Year Exp"),
+                SmallInfoWidget(number: "10", text: "Techs"),
+              ],
+            ),
+            SizedBox(height: 25),
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "// TECH STACK",
+                  style: GoogleFonts.spaceMono(
+                    fontSize: 16,
+                    color: AppColors.muted,
+                  ),
+                ),
+                SizedBox(height: 15),
+                Wrap(
+                  spacing: 12.0,
+                  runSpacing: 12.0,
+                  children: [
+                    CustomChip(chipColor: AppColors.accent, chipText: "Python"),
+                    CustomChip(
+                      chipColor: AppColors.accent,
+                      chipText: "FastAPI",
+                    ),
+                    CustomChip(chipColor: AppColors.accent, chipText: "Java"),
+                    CustomChip(chipColor: AppColors.accent, chipText: "Spring"),
+                    CustomChip(chipColor: AppColors.accent2, chipText: "MySQL"),
+                    CustomChip(chipColor: AppColors.accent2, chipText: "Git"),
+                    CustomChip(chipColor: AppColors.accent, chipText: "Django"),
+                    CustomChip(
+                      chipColor: AppColors.accent2,
+                      chipText: "PostgreSQL",
+                    ),
+                    CustomChip(chipColor: AppColors.danger, chipText: "HTML"),
+                    CustomChip(chipColor: AppColors.danger, chipText: "CSS"),
+                    CustomChip(chipColor: AppColors.danger, chipText: "React"),
+                    CustomChip(chipColor: AppColors.danger, chipText: "Vue"),
+                    CustomChip(chipColor: AppColors.accent, chipText: "JS"),
+                  ],
+                ),
+              ],
+            ),
+            SizedBox(height: 25),
+            Column(
+              children: [
+                Text(
+                  "// TECH STACK",
+                  style: GoogleFonts.spaceMono(
+                    fontSize: 16,
+                    color: AppColors.muted,
+                  ),
+                ),
+                SizedBox(height: 15),
+                ExperienceCard(
+                  icon: Icons.business,
+                  enterpriseName: "Robert Bosch",
+                  position: "Young Apprentice",
+                  startYear: "2024",
+                  endYear: "Present",
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
