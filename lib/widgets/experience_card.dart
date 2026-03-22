@@ -45,6 +45,7 @@ class ExperienceCard extends StatelessWidget {
           ),
           SizedBox(width: 15),
           Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 enterpriseName,
@@ -57,11 +58,35 @@ class ExperienceCard extends StatelessWidget {
               Text(
                 position,
                 style: GoogleFonts.spaceMono(
-                  fontSize: 12,
+                  fontSize: 13,
                   color: AppColors.muted,
                 ),
               ),
-              Row(children: [Text(startYear), Text("-"), Text(endYear)]),
+              Row(
+                children: [
+                  Text(
+                    startYear,
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 12,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                  Text(
+                    "-",
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 12,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                  Text(
+                    endYear,
+                    style: GoogleFonts.spaceMono(
+                      fontSize: 12,
+                      color: AppColors.muted,
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ],
