@@ -12,6 +12,6 @@ class AppColors {
   static const Color accent = Color(0xFF00e5a0);
   static const Color accent2 = Color(0xFF7b5cff);
   static const Color muted = Color(0xFF7a7a9a);
-  static const Color border = Color.fromARGB(7, 255, 255, 255);
+  static const Color border = Color.fromARGB(10, 255, 255, 255);
   static const Color danger = Color(0xFFff4d6d);
 }

@@ -20,11 +20,7 @@ class Avatar extends StatelessWidget {
           end: Alignment.topRight,
         ),
       ),
-      child: CircleAvatar(
-        backgroundImage: NetworkImage(
-          photo,
-        ),
-      ),
+      child: CircleAvatar(backgroundImage: NetworkImage(photo)),
     );
   }
 }

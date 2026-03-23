@@ -10,6 +10,9 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(home: CustomScaffold());
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: CustomScaffold(),
+    );
   }
 }
